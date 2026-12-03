@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#243b3b">
+<title>Cherry AI Toolbox｜四週年專業版</title>
+<style>
+:root{--ink:#243b3b;--muted:#6e7d78;--gold:#b88b4d;--cream:#f7f4ed;--paper:#fffefa;--line:#e7e1d5;--sage:#e9efea;--rose:#f5e9e4;--shadow:0 12px 34px rgba(36,59,59,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.65 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:#243b3b;color:#f8f5ee;padding:28px 18px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:4px 10px 18px;border-bottom:1px solid #ffffff25}.brand .mark{font-size:12px;letter-spacing:.22em;color:#d9bd8c}.brand h1{font-size:23px;line-height:1.25;margin:8px 0 4px}.brand p{font-size:12px;color:#c7d1cb;margin:0}
+.nav{display:grid;gap:7px}.nav button{background:transparent;color:#dce5df;text-align:left;padding:11px 13px;border-radius:12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-note{margin-top:auto;background:#ffffff12;padding:14px;border-radius:14px;color:#dce5df;font-size:12px}
+.main{padding:32px clamp(18px,4vw,56px) 60px;max-width:1440px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}.topbar h2{font-size:25px;margin:3px 0}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--ink);color:white;padding:10px 15px;border-radius:10px;font-weight:600}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#fff}.btn.small{font-size:13px;padding:7px 11px}.btn:focus,input:focus,textarea:focus,select:focus{outline:3px solid #b88b4d44;outline-offset:1px}
+.hero{background:linear-gradient(120deg,#263f3d,#45615a);color:white;border-radius:22px;padding:clamp(22px,4vw,38px);position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}.hero:after{content:"✦";position:absolute;right:7%;top:-35px;font-size:180px;color:#ffffff0d}.hero .eyebrow{color:#e2c99e}.hero h3{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:8px 0 10px;max-width:650px}.hero p{color:#dbe4de;max-width:650px;margin:0 0 20px}.hero-foot{font-size:12px;color:#c4d2cb}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat,.panel,.tool-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 16px #243b3b08}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 13px}.section-head h3{margin:0;font-size:19px}.section-head p{margin:0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-card{display:flex;gap:14px;align-items:flex-start;text-align:left;color:inherit;width:100%;transition:.18s}.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d3c2a4}.tool-icon{width:48px;height:48px;border-radius:14px;background:var(--sage);display:grid;place-items:center;font-size:23px;flex-shrink:0}.tool-card:nth-child(2) .tool-icon{background:#f4eee2}.tool-card:nth-child(3) .tool-icon{background:var(--rose)}.tool-card:nth-child(4) .tool-icon{background:#e9edf4}.tool-card h4{margin:0 0 4px;font-size:16px}.tool-card p{margin:0;color:var(--muted);font-size:12px}
+.view{display:none}.view.active{display:block}.workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:16px;align-items:start}
+.panel h3{margin:0 0 4px;font-size:18px}.panel .sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--ink)}textarea{min-height:115px;resize:vertical}
+.output{background:#f7f5ef;border:1px dashed #d7c9b2;border-radius:12px;padding:14px;min-height:180px;white-space:pre-wrap;font-size:13px;color:#40534e}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{font-size:12px;color:var(--muted)}
+.task-list{display:grid;gap:8px}.task{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#faf9f5;border-radius:10px}.task input{width:auto;margin-top:5px}.task.done span{text-decoration:line-through;color:#9aa39e}
+.note-list{display:grid;gap:8px;margin-top:12px}.note-item{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.note-item small{color:var(--muted)}
+.prompt-list{display:grid;gap:10px}.prompt-item{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}.prompt-item h4{margin:0 0 5px}.prompt-item p{margin:0;color:var(--muted);font-size:12px}
+.footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#243b3b;color:#fff;padding:10px 16px;border-radius:30px;box-shadow:var(--shadow);display:none;z-index:10;font-size:13px}
+@media(max-width:850px){.app{display:block}.sidebar{padding:13px 14px;position:sticky;top:0;z-index:5;display:block}.brand{padding:0 5px 10px;border:0}.brand h1{font-size:18px;display:inline;margin-right:8px}.brand p{display:inline}.brand .mark{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-top:8px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.nav .ico{display:none}.side-note{display:none}.main{padding:22px 15px 45px}.workspace{grid-template-columns:1fr}.topbar{align-items:flex-start}.topbar h2{font-size:21px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.cards{grid-template-columns:1fr}.hero{border-radius:17px}.top-actions .btn{padding:8px 10px;font-size:12px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.topbar{display:block}.top-actions{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">FOURTH ANNIVERSARY EDITION</div><h1>Cherry AI Toolbox</h1><p>把想法，變成成果。</p></div>
+  <nav class="nav" aria-label="主選單">
+    <button class="active" data-view="home"><span class="ico">⌂</span>工作首頁</button>
+    <button data-view="writing"><span class="ico">✎</span>文字編輯室</button>
+    <button data-view="marketing"><span class="ico">✧</span>行銷企劃室</button>
+    <button data-view="work"><span class="ico">▤</span>工作管理室</button>
+    <button data-view="research"><span class="ico">⌕</span>產業研究室</button>
+    <button data-view="notes"><span class="ico">♡</span>我的工作筆記</button>
+    <button data-view="library"><span class="ico">▣</span>提示詞收藏</button>
+  </nav>
+  <div class="side-note">✦ 四週年限定工具<br>內容先在本機瀏覽器整理。重要資料請定期匯出備份。</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div><h2 id="pageTitle">早安，Cherry ☀️</h2></div><div class="top-actions"><button class="btn secondary small" id="exportBtn">匯出備份</button><button class="btn secondary small" id="importBtn">匯入備份</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
+
+<section class="view active" id="home">
+  <div class="hero"><div class="eyebrow">A LITTLE GIFT FOR YOUR BIG IDEAS</div><h3>讓 ChatGPT 成為妳的<br>文字搭檔、企劃顧問與工作神隊友。</h3><p>從一篇報導、一份企劃，到每天的工作整理，把零散的想法整理成清楚、可執行的成果。</p><button class="btn gold" data-go="writing">開始今天的工作 →</button><div class="hero-foot" style="margin-top:16px">Cherry 專屬・四週年專業版</div></div>
+  <div class="stats"><div class="stat"><strong id="taskCount">0</strong><span>待辦工作</span></div><div class="stat"><strong id="noteCount">0</strong><span>已存筆記</span></div><div class="stat"><strong>4</strong><span>專業工作中心</span></div></div>
+  <div class="section-head"><div><h3>選擇工作中心</h3><p>點選卡片，立即開始整理需求與產生 AI 指令。</p></div></div>
+  <div class="cards">
+    <button class="tool-card" data-go="writing"><div class="tool-icon">✍️</div><div><h4>文字編輯室</h4><p>新聞稿、人物專訪、摘要、標題、校稿與不同風格改寫。</p></div></button>
+    <button class="tool-card" data-go="marketing"><div class="tool-icon">💡</div><div><h4>行銷企劃室</h4><p>市場分析、產品定位、競品研究、提案架構與行銷策略。</p></div></button>
+    <button class="tool-card" data-go="work"><div class="tool-icon">📋</div><div><h4>工作管理室</h4><p>待辦清單、會議紀錄、工作流程、SOP 與交辦追蹤。</p></div></button>
+    <button class="tool-card" data-go="research"><div class="tool-icon">🔎</div><div><h4>產業研究室</h4><p>AI、行銷科技、電商趨勢、資料查證與研究摘要。</p></div></button>
+  </div>
+  <div class="section-head"><div><h3>使用小提醒</h3><p>讓 AI 產出更可靠的三個習慣。</p></div></div>
+  <div class="panel"><b>① 提供背景</b>：說明對象、目的、使用情境。<br><b>② 說明限制</b>：字數、語氣、不能改動的事實。<br><b>③ 要求查證</b>：涉及最新資料時，要求來源、日期與不確定處。</div>
+</section>
+
+<section class="view" id="writing">
+  <div class="section-head"><div><h3>✍️ 文字編輯室</h3><p>把資料交給 AI 前，先把任務說清楚。</p></div></div>
+  <div class="workspace">
+    <div class="panel"><h3>建立文字任務</h3><p class="sub">適用新聞稿、人物專訪、活動報導、文案與校稿。</p>
+      <label>任務類型</label><select id="wType"><option>人物專訪／人物故事</option><option>活動新聞稿</option><option>慈濟人文報導</option><option>摘要與標題</option><option>錯字校對與文字潤飾</option><option>行銷文案</option><option>其他文字任務</option></select>
+      <label>文章／任務主題</label><input id="wTopic" placeholder="例如：志工投入經藏演繹的故事">
+      <label>資料與訪談內容</label><textarea id="wSource" placeholder="貼上訪談逐字稿、活動資料或原始文稿……"></textarea>
+      <label>希望的風格與要求</label><textarea id="wStyle" placeholder="例如：資深記者筆觸、溫暖但不過度修飾；保留受訪者原意；不可自行補充事實。">文字自然、有溫度、有新聞性；不要過度修飾。嚴格依據我提供的資料，不得虛構人物經歷、情緒、對話或事件。保留引言原意，刪除重複與冗詞，並列出重要修改處。</textarea>
+      <div class="row"><button class="btn" id="makeWriting">產生專業提示詞</button><button class="btn secondary" id="clearWriting">清空</button></div>
+    </div>
+    <div class="panel"><h3>AI 指令預覽</h3><p class="sub">產生後可複製，再貼到 ChatGPT 對話中。</p><div class="output" id="writingOut">妳的文字任務提示詞會顯示在這裡。</div><div class="row"><button class="btn" data-copy="writingOut">複製指令</button><button class="btn secondary" data-chat="writingOut">開啟 ChatGPT</button></div><p class="hint">提醒：請確認逐字稿中的姓名、日期、職稱與引言正確。</p></div>
+  </div>
+</section>
+
+<section class="view" id="marketing">
+  <div class="section-head"><div><h3>💡 行銷企劃室</h3><p>從問題定義到可執行方案，建立完整企劃邏輯。</p></div></div>
+  <div class="workspace">
+    <div class="panel"><h3>建立企劃需求</h3><p class="sub">資訊越完整，策略越能落地；未知欄位可先留白。</p>
+      <label>企劃類型</label><select id="mType"><option>新品上市企劃</option><option>品牌／產品行銷企劃</option><option>電商促購活動</option><option>通路開發計畫</option><option>市場與競品分析</option><option>活動／專案提案</option><option>其他</option></select>
+      <label>產品、品牌或專案</label><input id="mTopic" placeholder="名稱與簡介">
+      <label>目標客群與市場</label><textarea id="mAudience" placeholder="目前知道的客群、地區、需求或市場狀況"></textarea>
+      <label>目標、預算、時程或限制</label><textarea id="mGoal" placeholder="例如：提升詢問量、預算、預計上線時間、資源限制"></textarea>
+      <label>已有資料／想解決的問題</label><textarea id="mSource" placeholder="貼上產品資料、競品資訊或目前遇到的問題"></textarea>
+      <div class="row"><button class="btn" id="makeMarketing">產生企劃指令</button><button class="btn secondary" id="clearMarketing">清空</button></div>
+    </div>
+    <div class="panel"><h3>AI 指令預覽</h3><p class="sub">要求 AI 區分已知事實、合理假設與待查證資料。</p><div class="output" id="marketingOut">妳的行銷企劃提示詞會顯示在這裡。</div><div class="row"><button class="btn" data-copy="marketingOut">複製指令</button><button class="btn secondary" data-chat="marketingOut">開啟 ChatGPT</button></div></div>
+  </div>
+</section>
+
+<section class="view" id="work">
+  <div class="section-head"><div><h3>📋 工作管理室</h3><p>把腦中的工作拆成清楚、能追蹤的下一步。</p></div></div>
+  <div class="workspace">
+    <div class="panel"><h3>工作整理器</h3><p class="sub">貼上零散筆記、會議內容或主管交辦事項。</p>
+      <label>整理類型</label><select id="taskType"><option>每日工作整理</option><option>會議紀錄與決議</option><option>主管交辦事項拆解</option><option>工作流程／SOP</option><option>專案進度與風險整理</option></select>
+      <label>原始內容</label><textarea id="taskSource" placeholder="把想到的事情、會議逐字稿或工作紀錄貼在這裡……"></textarea>
+      <label>補充要求</label><input id="taskExtra" placeholder="例如：請標示負責人、期限、待確認事項">
+      <div class="row"><button class="btn" id="makeWork">產生整理指令</button></div>
+    </div>
+    <div class="panel"><h3>AI 指令預覽</h3><p class="sub">AI 整理後，可將具體待辦加入下方清單。</p><div class="output" id="workOut">工作整理提示詞會顯示在這裡。</div><div class="row"><button class="btn" data-copy="workOut">複製指令</button><button class="btn secondary" data-chat="workOut">開啟 ChatGPT</button></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>我的待辦清單</h3><p class="sub">待辦資料保存在目前瀏覽器中。</p><div class="row"><input id="newTask" placeholder="輸入一項待辦工作" style="flex:1;min-width:180px"><button class="btn" id="addTask">新增待辦</button></div><div class="task-list" id="taskList" style="margin-top:13px"></div></div>
+</section>
+
+<section class="view" id="research">
+  <div class="section-head"><div><h3>🔎 產業研究室</h3><p>讓研究不只是蒐集資訊，而是轉化成工作判斷。</p></div></div>
+  <div class="workspace">
+    <div class="panel"><h3>建立研究任務</h3><p class="sub">最新趨勢、產業動態、研究報告與競爭情報。</p>
+      <label>研究主題</label><select id="rType"><option>AI 與行銷科技</option><option>電商／數位行銷趨勢</option><option>產業競爭與市場動態</option><option>產品／技術研究</option><option>學術研究與報告</option><option>自訂主題</option></select>
+      <label>具體問題</label><textarea id="rTopic" placeholder="例如：近期生成式 AI 如何改變企業客服與行銷流程？"></textarea>
+      <label>地區與時間範圍</label><input id="rPeriod" placeholder="例如：台灣與全球；近三個月">
+      <label>希望的研究成果</label><textarea id="rOutput" placeholder="例如：整理三個重要趨勢、對企業的影響、實際應用建議。">請整理發生了什麼事、為什麼重要、對企業與行銷工作的影響、接下來應關注什麼，以及可執行的應用建議。</textarea>
+      <div class="row"><button class="btn" id="makeResearch">產生研究指令</button></div>
+    </div>
+    <div class="panel"><h3>AI 指令預覽</h3><p class="sub">此指令會要求 ChatGPT 查找資料並提供來源。</p><div class="output" id="researchOut">研究提示詞會顯示在這裡。</div><div class="row"><button class="btn" data-copy="researchOut">複製指令</button><button class="btn secondary" data-chat="researchOut">開啟 ChatGPT</button></div></div>
+  </div>
+</section>
+
+<section class="view" id="notes">
+  <div class="section-head"><div><h3>♡ 我的工作筆記</h3><p>靈感、流程、重要資訊，留在自己的工作空間。</p></div></div>
+  <div class="panel"><h3>新增一則筆記</h3><label>標題</label><input id="noteTitle" placeholder="例如：新產品上市企劃想法"><label>內容</label><textarea id="noteBody" placeholder="記下想法、待確認資訊或工作心得……"></textarea><div class="row"><button class="btn" id="saveNote">儲存筆記</button></div></div>
+  <div class="section-head"><div><h3>已儲存筆記</h3><p>可刪除單筆，或從右上角匯出備份。</p></div></div><div class="note-list" id="noteList"></div>
+</section>
+
+<section class="view" id="library">
+  <div class="section-head"><div><h3>▣ 提示詞收藏</h3><p>常用工作指令，隨時複製、修改與再利用。</p></div></div>
+  <div class="prompt-list" id="promptList"></div>
+</section>
+
+<footer class="footer"><span>Cherry AI Toolbox · Fourth Anniversary Edition</span><span>資料儲存在此瀏覽器；清除瀏覽資料可能導致資料遺失，請定期匯出備份。</span></footer>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const storeKey='cherryToolbox_v1';
+let data={tasks:[],notes:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){}
+function persist(){localStorage.setItem(storeKey,JSON.stringify(data));renderTasks();renderNotes();updateStats()}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2200)}
+const titles={home:'早安，Cherry ☀️',writing:'文字編輯室',marketing:'行銷企劃室',work:'工作管理室',research:'產業研究室',notes:'我的工作筆記',library:'提示詞收藏'};
+function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('pageTitle').textContent=titles[view]||'Cherry AI Toolbox';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function val(id){return $(id).value.trim()||'（未提供）'}
+function make(id,text){$(id).textContent=text;toast('指令已產生，可以複製使用！')}
+$('makeWriting').onclick=()=>make('writingOut',`你是一位資深新聞編輯與人物專訪記者。請協助我完成以下文字任務。\n\n任務類型：${val('wType')}\n主題：${val('wTopic')}\n\n原始資料／訪談內容：\n${val('wSource')}\n\n風格與要求：\n${val('wStyle')}\n\n重要原則：只能依據我提供的資料，不得虛構人物經歷、情緒、對話、事件或背景。若資訊不足，請標示待確認，不可自行補寫。請先理解資料，再提出完整稿件；最後列出需要我確認的事實、重要修改處與修改理由。`);
+$('clearWriting').onclick=()=>['wTopic','wSource'].forEach(id=>$(id).value='');
+$('makeMarketing').onclick=()=>make('marketingOut',`你是一位資深行銷企劃顧問，擅長市場研究、產品企劃、電商與通路策略。請針對以下需求提出可執行方案。\n\n企劃類型：${val('mType')}\n產品／專案：${val('mTopic')}\n目標客群與市場：${val('mAudience')}\n目標、預算、時程與限制：${val('mGoal')}\n現有資料與問題：${val('mSource')}\n\n請依序提供：一、需求釐清；二、目標客群與市場洞察；三、產品定位與競爭分析；四、策略主軸；五、具體執行方案與時程；六、預算配置思路；七、KPI與衡量方式；八、風險及備案。請將已知事實、推論、假設及待查證資訊分開，不可捏造市場數據或競品資料。資料不足時先提出關鍵問題。`);
+$('clearMarketing').onclick=()=>['mTopic','mAudience','mGoal','mSource'].forEach(id=>$(id).value='');
+$('makeWork').onclick=()=>make('workOut',`你是我的專屬工作管理助理。請將以下內容整理成清楚、可執行且方便追蹤的工作紀錄。\n\n整理類型：${val('taskType')}\n原始內容：\n${val('taskSource')}\n\n補充要求：${val('taskExtra')}\n\n請整理為：1.重點摘要；2.已完成事項；3.待辦事項（工作項目、負責人、期限，未知請標示未提供）；4.待確認問題；5.風險與卡點；6.下一步行動；7.必要時整理成SOP。不得自行推測負責人、期限、決議或工作進度。`);
+$('makeResearch').onclick=()=>make('researchOut',`你是一位嚴謹的產業研究員。請針對以下主題進行研究，優先使用最新且可信的網路資料。\n\n研究主題：${val('rType')}\n具體問題：${val('rTopic')}\n地區與時間範圍：${val('rPeriod')}\n研究成果需求：${val('rOutput')}\n\n研究要求：標示資料發布日期與事件發生日期；優先引用官方資料、研究機構、具公信力媒體及原始研究；每項重要事實附可開啟的來源連結。清楚區分事實、分析與推測；若找不到可靠資料或資料相互矛盾，請明確說明。最後整理對企業行銷工作的實際啟示與可執行建議。`);
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('已複製到剪貼簿！')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已複製到剪貼簿！')}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent));
+document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{const text=$(b.dataset.chat).textContent;if(!text||text.includes('會顯示在這裡')){toast('請先產生指令');return}copyText(text);window.open('https://chatgpt.com/','_blank','noopener')});
+$('addTask').onclick=()=>{const s=$('newTask').value.trim();if(!s)return;data.tasks.unshift({id:Date.now(),text:s,done:false});$('newTask').value='';persist();toast('待辦已新增')};
+function renderTasks(){$('taskList').innerHTML='';if(!data.tasks.length){$('taskList').innerHTML='<p class="hint">目前沒有待辦事項，新增一項開始吧。</p>';return}data.tasks.forEach(t=>{const el=document.createElement('div');el.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;persist()};const sp=document.createElement('span');sp.textContent=t.text;sp.style.flex='1';const del=document.createElement('button');del.textContent='刪除';del.className='btn secondary small';del.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);persist()};el.append(cb,sp,del);$('taskList').append(el)})}
+$('saveNote').onclick=()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title&&!body){toast('請輸入筆記內容');return}data.notes.unshift({id:Date.now(),title:title||'未命名筆記',body,date:new Date().toLocaleString('zh-TW')});$('noteTitle').value='';$('noteBody').value='';persist();toast('筆記已儲存')};
+function renderNotes(){$('noteList').innerHTML='';if(!data.notes.length){$('noteList').innerHTML='<p class="hint">還沒有筆記，想到什麼就記下來。</p>';return}data.notes.forEach(n=>{const el=document.createElement('div');el.className='note-item';const h=document.createElement('b');h.textContent=n.title;const sm=document.createElement('small');sm.textContent=' · '+n.date;const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=n.body;const del=document.createElement('button');del.className='btn secondary small';del.textContent='刪除筆記';del.onclick=()=>{data.notes=data.notes.filter(x=>x.id!==n.id);persist()};el.append(h,sm,p,del);$('noteList').append(el)})}
+function updateStats(){$('taskCount').textContent=data.tasks.filter(t=>!t.done).length;$('noteCount').textContent=data.notes.length}
+const prompts=[
+['訪談稿誠信校對','請逐段檢查以下稿件是否超出訪談資料。標示每一處無法由原始資料支持的敘述，並提出保守改寫。不可自行補充事實。'],
+['七字／十四字標題發想','請依據文章核心，提出10個有新聞性、自然不浮誇的標題；另提供符合七字＋七字結構的版本，並說明各標題切角。'],
+['主管簡報架構','請將以下資料整理成主管簡報大綱，先講結論，再列現況、問題、分析、方案、資源需求、時程與預期效益。每頁只保留一個核心訊息。'],
+['競品比較表','請建立競品比較架構，欄位包含品牌／產品、目標客群、主打特色、價格與通路、行銷活動、優勢、弱點及資料來源。未知資料標示待查，不可猜測。'],
+['每週工作回顧','請依據我提供的紀錄，整理本週成果、未完成事項、遭遇問題、學到的事、下週三項優先任務及需要協助的事項。']
+];
+$('promptList').innerHTML=prompts.map((p,i)=>`<div class="prompt-item"><h4>${p[0]}</h4><p>${p[1]}</p><div class="row"><button class="btn secondary small" data-prompt="${i}">複製提示詞</button></div></div>`).join('');
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>copyText(prompts[+b.dataset.prompt][1]));
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Cherry_AI_Toolbox_backup.json';a.click();URL.revokeObjectURL(a.href);toast('備份檔已匯出')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.tasks)||!Array.isArray(obj.notes))throw Error();data=obj;persist();toast('備份匯入成功')}catch(err){toast('檔案格式不正確，無法匯入')}e.target.value=''};
+renderTasks();renderNotes();updateStats();
+</script>
+</body></html>
